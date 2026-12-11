@@ -1,0 +1,46 @@
+.button { min-height: 36px; line-height: 20px; vertical-align: middle; }
+.button > .icon { flex: none; }
+.button.small { min-height: 30px; line-height: 18px; }
+.action-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.action-row > .button { margin: 0; }
+.workspace-actions { align-items: center; }
+.workspace-actions .field-label { flex-basis: 100%; }
+.workspace-maintenance { width: 100%; margin-top: 12px; }
+.workspace-maintenance summary { margin-bottom: 10px; }
+.form-actions { display: grid; gap: 10px; margin-top: 12px; }
+.form-actions > [role="status"] { margin: 0; }
+.repository-editor { min-width: 0; display: grid; gap: 12px; border: 1px solid #d8dfec; border-radius: 10px; padding: 16px; margin: 12px 0; }
+.repository-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.repository-heading strong { overflow-wrap: anywhere; }
+.repository-heading .button { flex: none; }
+.repository-editor .field-label { display: grid; gap: 6px; margin: 0; line-height: 1.7; }
+.repository-editor .input { width: 100%; min-width: 0; margin: 0; }
+.repository-editor [hidden] { display: none !important; }
+.branch-picker { display: flex; align-items: flex-end; gap: 8px; min-width: 0; }
+.branch-picker > .field-label { flex: 1; min-width: 0; }
+.branch-picker .input, .branch-picker > .button { height: 38px; min-height: 38px; margin: 0; }
+.branch-picker > .button { flex: none; }
+.repository-status { margin: 0; overflow-wrap: anywhere; }
+.repository-status:empty { display: none; }
+.repository-advanced > .field-label, .repository-advanced > details { margin-top: 12px; }
+.environment-details { margin-top: 20px; color: #71809a; }
+.environment-details summary { margin-bottom: 8px; }
+.environment-details .env-fact { font-size: 11px; }
+.environment-warning { display: grid; gap: 8px; }
+.environment-warning p { margin: 0; }
+.runtime-options { display: grid; gap: 10px; }
+.setup-progress { display: grid; gap: 10px; margin: 16px 0; }
+.setup-progress progress { width: 100%; height: 8px; accent-color: #6578b9; }
+.setup-details { margin: 12px 0; }
+.environment-tests { margin-top: 12px; font-weight: 600; }
+.environment-tests.passed { color: #527c67; }
+.environment-tests.failed { color: #a85c4a; }
+.env-test-row { display: grid; gap: 4px; padding: 9px 0; border-bottom: 1px solid #e0e5f4; font-size: 11px; }
+.env-test-row strong { font-weight: 500; color: #46567e; }
+.runtime-options [hidden] { display: none !important; }
+.confirm-backdrop { position: fixed; inset: 0; z-index: 700; display: grid; place-items: center; padding: 24px; background: #2b35594d; backdrop-filter: blur(3px); }
+.confirm-dialog { width: min(420px, 100%); padding: 22px; border: 1px solid #dce3f2; border-radius: 14px; background: #fafbff; color: #2b3559; box-shadow: 0 24px 70px #26315433; font: 13px/1.65 system-ui, -apple-system, "PingFang SC", sans-serif; }
+.confirm-dialog h3 { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
+.confirm-dialog-copy { margin: 9px 0 18px; color: #6a7797; font-size: 12px; line-height: 1.8; }
+.confirm-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+@container(max-width:450px) { .repository-editor { padding: 12px; } .action-row > .button { flex: 1 1 auto; } .branch-picker { gap: 6px; } }

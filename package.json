@@ -1,0 +1,69 @@
+{
+  "name": "devport",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Self-hosted AI development workspaces with a spatial web UI and pluggable coding agents",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/agenthub-tech/DevPort#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/agenthub-tech/DevPort.git"
+  },
+  "bugs": {
+    "url": "https://github.com/agenthub-tech/DevPort/issues"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@wecom/aibot-node-sdk": "1.0.7",
+    "@xterm/addon-fit": "0.11.0",
+    "@xterm/xterm": "6.0.0",
+    "better-sqlite3": "11.10.0",
+    "pg": "8.16.3",
+    "qrcode-generator": "1.4.4",
+    "semver": "7.8.6",
+    "tar": "8.1.2",
+    "three": "0.187.0",
+    "ws": "8.23.1"
+  },
+  "scripts": {
+    "personal": "node scripts/personal.mjs",
+    "prepersonal": "npm run build",
+    "package:personal": "npm run build && node scripts/package-personal.mjs",
+    "package:macos": "npm run build && node scripts/package-macos.mjs",
+    "verify:macos": "node scripts/verify-macos.mjs",
+    "restore:personal": "node scripts/restore-personal.mjs",
+    "reset-password": "node scripts/reset-password.mjs",
+    "db:up": "node scripts/database.mjs up",
+    "db:stop": "node scripts/database.mjs stop",
+    "db:status": "node scripts/database.mjs status",
+    "db:import": "node scripts/database.mjs import",
+    "test:postgres": "node --test test/postgres.integration.mjs",
+    "test:personal-docker": "node --test test/personal-docker.integration.mjs",
+    "build": "node scripts/build.mjs",
+    "build:workspace": "node scripts/workspace-image.mjs",
+    "test:workspace-image": "node --test test/workspace-image.integration.mjs",
+    "test:agents-docker": "node --test test/agents-docker.integration.mjs",
+    "test:toolchains-docker": "node --test test/toolchains-docker.integration.mjs",
+    "package:source": "node scripts/package-source.mjs",
+    "studio:fixture": "node scripts/studio-fixture.mjs",
+    "prestart": "npm run build",
+    "predemo": "npm run build",
+    "start": "node src/main.mjs",
+    "demo": "node scripts/demo.mjs",
+    "pretest": "npm run build",
+    "test": "node --test test/*.test.mjs",
+    "verify:fixture": "node scripts/verify.mjs --mode fixture",
+    "verify:codex": "node scripts/verify.mjs --mode local",
+    "verify:container": "node scripts/verify-container.mjs",
+    "verify:wecom": "node scripts/verify-wecom.mjs",
+    "verify:wecom-task": "node scripts/verify-wecom-task.mjs",
+    "verify:docker": "node scripts/verify.mjs --mode docker",
+    "check": "node scripts/check.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

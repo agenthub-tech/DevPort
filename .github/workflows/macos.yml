@@ -1,0 +1,48 @@
+name: macOS App
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/**'
+      - 'src/**'
+      - 'client/**'
+      - 'public/**'
+      - 'migrations/**'
+      - 'package*.json'
+      - '.github/workflows/macos.yml'
+permissions:
+  contents: read
+jobs:
+  app:
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15-intel
+            arch: x64
+          - runner: macos-15
+            arch: arm64
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.14.0
+          cache: npm
+      - run: npm ci
+      - run: node --test test/macos.test.mjs
+      - run: npm run package:macos -- --arch=${{ matrix.arch }}
+      - name: Verify native App lifecycle
+        run: node scripts/verify-macos.mjs .data/releases/DevPort-*-macOS-${{ matrix.arch }}.dmg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: devport-macos-${{ matrix.arch }}-unsigned
+          path: |
+            .data/releases/*.dmg
+            .data/releases/*.dmg.sha256
+            .data/releases/*.dmg.json
+            .data/reports/macos-*-verification.json
+          if-no-files-found: error

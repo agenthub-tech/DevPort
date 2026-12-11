@@ -1,0 +1,31 @@
+{
+  "asset": "workshop-cat.glb",
+  "title": "Low-Poly Cat",
+  "creator": "Vuena",
+  "sourceUrl": "https://github.com/Vuena/free-low-poly-animals-cc0",
+  "downloadUrl": "https://cdn.jsdelivr.net/gh/Vuena/free-low-poly-animals-cc0@main/GLB/animal_cat.glb",
+  "downloadedAt": "2026-12-07",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "commercialUse": true,
+  "attributionRequired": false,
+  "credit": "Low-Poly Cat by Vuena (Cute Pets & Wildlife), CC0 1.0",
+  "sha256": "326acc214d5f700940df3313647464a5a74356c96eb412d4c841de0e8cbb1d6e",
+  "bytes": 942024,
+  "mesh": {
+    "vertices": 5823,
+    "triangles": 9640,
+    "materials": 1,
+    "embeddedTextures": 2,
+    "nativeRig": true,
+    "joints": 19,
+    "lods": 2,
+    "animations": ["idle", "idle_alt", "walk", "run", "jump", "eat", "sit", "sleep", "attack", "call", "hit", "death"],
+    "pose": "animated"
+  },
+  "boundsMeters": {
+    "width": 0.3993238512878418,
+    "depth": 0.5627799332141876,
+    "height": 0.5621769428253174
+  }
+}

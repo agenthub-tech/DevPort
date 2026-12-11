@@ -1,0 +1,6 @@
+ARG BASE_IMAGE=devport-workspace:0.5.0
+FROM ${BASE_IMAGE}
+USER root
+ARG AGENT=claude-code
+RUN case "$AGENT" in claude-code) package='@agentclientprotocol/claude-agent-acp@0.113.0' ;; kimi-code) package='@moonshot-ai/kimi-code@2.8.1' ;; codebuddy-code) package='@tencent-ai/codebuddy-code@2.190.0' ;; *) exit 1 ;; esac && npm install --prefix /opt/agent --omit=dev "$package" && npm cache clean --force
+USER node

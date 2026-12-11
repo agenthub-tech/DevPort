@@ -1,0 +1,9 @@
+*
+!Dockerfile
+!Dockerfile.agent
+!runtime/
+!runtime/git-askpass.sh
+!runtime/toolchain-exec.mjs
+!LICENSE
+!NOTICE
+!THIRD_PARTY_NOTICES.md

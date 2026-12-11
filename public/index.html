@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e9ecf8">
+  <title>DevPort · 开发港</title>
+  <link rel="stylesheet" href="/assets/studio-NWC7CDKC.css">
+  <script type="module" src="/assets/studio-4F7NYVEK.js"></script>
+</head>
+<body>
+  <main id="world" aria-label="DevPort 工作室">
+    <div id="scene" class="scene"><div id="sceneLoading" class="scene-loading">正在打开工作室…</div></div>
+    <div class="wayfinding"><button id="backButton" hidden><span data-icon="chevron-left"></span><span id="backLabel">全景</span><kbd>Esc</kbd></button><span id="sceneCaption">全景</span></div>
+    <div class="orientation" id="orientation"><span class="orientation-mark">DEVPORT / 01</span><p>拖动探索 · 点击物体操作</p><button id="guideButton">接待台 <span aria-hidden="true">↗</span></button><small id="worldMode">预览空间 · 不执行真实代码</small></div>
+    <nav id="officeNavigation" class="office-navigation" aria-label="房间导览" hidden>
+      <button id="officePrevious" aria-label="上一个房间"><span data-icon="chevron-left"></span></button>
+      <span id="officeRoom" role="status">房间 01 / 01</span>
+      <button id="officeNext" aria-label="下一个房间"><span data-icon="chevron-right"></span></button>
+      <button id="officeSearch"><span data-icon="search"></span>查找项目<kbd>/</kbd></button>
+    </nav>
+    <div id="surface" class="world-surface" hidden>
+      <section id="projectFinder" class="surface-page project-finder" aria-labelledby="finderTitle" tabindex="-1" hidden>
+        <div class="finder-heading"><button class="page-back" data-close="projectFinder">← 返回</button><h2 id="finderTitle">查找项目</h2><span id="finderCount" role="status"></span></div>
+        <form id="finderForm"><label class="search-field"><span data-icon="search"></span><input id="finderSearch" type="search" aria-label="查找项目或代码库" placeholder="项目名或代码库" autocomplete="off"></label></form>
+        <div id="finderResults" class="finder-results"></div>
+        <nav class="finder-pagination" aria-label="搜索结果翻页"><button id="finderPrevious" class="button subtle small">上一页</button><span id="finderPage"></span><button id="finderNext" class="button subtle small">下一页</button></nav>
+      </section>
+      <section id="directory" class="surface-page directory" aria-label="接待台空间导览" tabindex="-1" hidden>
+        <div class="surface-masthead"><span>DEVPORT / RECEPTION</span><span id="connectionLabel">预览模式</span></div>
+        <div class="directory-title"><div><div class="eyebrow">DEVPORT</div><h1>接待台</h1></div><span class="directory-symbol">↗</span></div>
+        <p id="studioSummary"></p>
+        <div class="mode-banner" id="modeBanner"><strong id="modeTag">场景预览</strong><span id="modeDescription"></span><button id="bannerAction">连接 ↗</button></div>
+        <nav class="room-links" aria-label="前往空间"><button data-view="office"><span data-icon="desk"></span><strong>办公室</strong><small>项目电脑</small></button><button id="newProjectButton"><span data-icon="plus"></span><strong>新建项目</strong><small>代码库 · 成员</small></button></nav>
+        <div class="directory-search"><label class="search-field"><span data-icon="search"></span><input id="search" type="search" aria-label="搜索项目或成员" placeholder="搜索项目或成员"></label><span id="projectCount"></span><div class="pagination"><button class="icon-button" id="previousPage" aria-label="上一组项目"><span data-icon="chevron-left"></span></button><span id="pageLabel"></span><button class="icon-button" id="nextPage" aria-label="下一组项目"><span data-icon="chevron-right"></span></button></div></div>
+        <div id="projectShelf" class="project-chips"></div>
+        <div class="directory-footer"><span id="syncStatus"></span><button id="connectButton">连接</button><button id="modelsButton">模型连接</button><button id="aboutButton">帮助</button><button id="lightMode" aria-pressed="false">轻量模式</button></div>
+      </section>
+      <div id="computerDesktop" class="computer-desktop" data-app="tasks" hidden>
+        <header class="computer-menubar"><span class="computer-brand" aria-hidden="true">◈</span><strong id="projectName"></strong><span id="projectMeta"></span><span id="computerStatus"></span></header>
+        <div class="computer-workspace">
+          <div class="computer-wallpaper" aria-hidden="true"><span>Make room<br>for your next idea.</span><small>DEVPORT / WORKSPACE</small></div>
+          <div class="computer-window">
+            <header class="computer-titlebar"><button id="minimizeWindow" aria-label="最小化窗口">−</button><button id="codexSidebarToggle" class="codex-sidebar-toggle" aria-label="显示或隐藏对话列表" aria-expanded="true" hidden><span data-icon="panel"></span></button><span data-icon="terminal" id="computerAppIcon"></span><strong id="computerWindowTitle">Codex</strong><div id="conversationToolbar" hidden></div><span id="computerWindowMeta"></span></header>
+            <nav id="codexSidebar" class="codex-sidebar" aria-label="Codex 对话导航" hidden></nav>
+            <section id="inspector" class="surface-page workstation" aria-label="项目电脑" tabindex="-1" hidden><div id="inspectorContent" class="inspector-content"></div></section>
+            <section id="modelSettings" class="surface-page computer-document" aria-labelledby="modelSettingsTitle" tabindex="-1" hidden><button class="page-back" id="modelSettingsBack">← 系统</button><h2 id="modelSettingsTitle">模型连接</h2><div id="modelSettingsContent"></div></section>
+            <section id="taskDialog" class="surface-page computer-document" aria-labelledby="detailTitle" tabindex="-1" hidden><button class="page-back" id="returnToMonitor">← Codex</button><div class="eyebrow" id="detailEyebrow">CODEX</div><h2 id="detailTitle">Codex</h2><div id="taskDetailContent"></div></section>
+            <form class="composer" id="taskForm">
+              <div id="codexOptions" class="codex-options" hidden></div>
+              <div id="composerGoalBar" class="composer-goal-bar" hidden></div>
+              <div class="composer-box">
+                <div id="composerDraftContext" class="composer-draft-context" hidden>
+                  <button type="button" id="composerPlanMode" class="composer-plan-mode" aria-label="关闭计划模式" title="点击关闭计划模式">计划模式 <span aria-hidden="true">×</span></button>
+                  <div id="composerAttachments" class="composer-attachments"></div>
+                </div>
+                <textarea id="taskPrompt" aria-label="消息" aria-describedby="composerNote taskError" rows="1" maxlength="16000" placeholder="随心输入" enterkeyhint="send" title="Enter 发送 · Shift+Enter 换行 · Ctrl/⌘+Enter 发送"></textarea>
+                <div class="composer-footer">
+                  <button type="button" id="composerAdd" aria-label="添加附件和上下文" aria-expanded="false" title="添加附件和上下文"><span data-icon="plus"></span></button>
+                  <span id="composerGoalStatus" class="composer-goal-status" hidden><span data-icon="hand"></span><span>请求批准</span></span>
+                  <span id="composerGoalDivider" class="composer-goal-divider" aria-hidden="true" hidden></span>
+                  <button type="button" id="composerGoalMode" class="composer-goal-mode" aria-label="取消目标模式" title="取消目标模式" hidden>
+                    <span class="composer-goal-target" aria-hidden="true"><span data-icon="focus"></span></span>
+                    <span class="composer-goal-cancel" aria-hidden="true"><span data-icon="close"></span></span>
+                    <span>目标</span>
+                  </button>
+                  <label class="member-select"><span data-icon="user"></span><select id="taskUser" aria-label="任务发起成员"></select></label>
+                  <p class="composer-note" id="composerNote"></p>
+                  <button type="button" id="composerCodex" aria-label="Codex 模型与推理强度" aria-expanded="false" title="Codex 模型与推理强度"><span data-icon="sparkles"></span><span id="composerCodexName">Codex 默认</span></button>
+                  <button type="button" id="composerModel" aria-label="项目模型设置" title="项目模型设置"><span id="composerModelName"></span><span data-icon="chevron-right"></span></button>
+                  <button type="submit" class="send-button" id="sendTask" aria-label="发送消息" aria-keyshortcuts="Enter Control+Enter Meta+Enter" title="发送（Enter）" disabled><span data-icon="arrow-up"></span></button>
+                </div>
+              </div>
+              <div id="composerMenu" class="composer-menu" hidden></div>
+              <input id="composerUpload" type="file" accept="image/png,image/jpeg,image/gif,image/webp" multiple hidden>
+              <div class="form-error" id="taskError" role="alert"></div>
+            </form>
+            <div id="workbenchPanel" class="workbench-panel" role="complementary" aria-label="对话侧边栏" hidden></div>
+          </div>
+        </div>
+        <nav id="computerDock" class="computer-dock" aria-label="电脑应用"></nav>
+      </div>
+      <div id="receptionDetailHost" hidden></div>
+      <section id="connectionDialog" class="surface-page document-page" aria-labelledby="connectionTitle" tabindex="-1" hidden><button class="page-back" data-close="connectionDialog">← 接待台</button><div class="eyebrow">RECEPTION</div><h2 id="connectionTitle">连接工作室</h2><form id="connectionForm"><label class="field-label" for="adminToken">管理员令牌</label><input class="input" id="adminToken" type="password" required autocomplete="off" placeholder="输入管理令牌"><p class="field-help">令牌文件：.data/admin-token</p><div class="form-error" id="connectionError" role="alert"></div><button class="button primary full-width" id="loginButton">连接工作室 <span data-icon="arrow-right"></span></button></form><div id="personalAuth" hidden></div><div class="connection-details" id="connectionDetails" hidden></div><button class="button subtle full-width" id="disconnectButton" hidden>断开连接</button></section>
+      <section id="projectDialog" class="surface-page document-page installation" aria-labelledby="createTitle" tabindex="-1" hidden>
+        <div class="paper-heading"><span>DEVPORT / 工程安装单</span><span>NEW PROJECT</span></div><h2 id="createTitle">新建项目</h2><p class="dialog-description" id="createDescription"></p>
+        <form id="projectForm">
+          <div class="field-row-heading"><label class="field-label">代码库</label><span class="field-help">1–10 个 · HTTPS</span><button type="button" class="button subtle small" id="newGitManage" hidden>管理 Git 凭证</button></div><div id="repositoryFields"></div><button type="button" class="add-repository" id="addRepository"><span data-icon="plus"></span>添加代码库</button>
+          <label class="field-label" for="newProjectName">项目名称</label><input class="input" id="newProjectName" placeholder="从仓库名称自动生成" maxlength="100" required>
+          <label class="field-label" for="newMembers">项目成员</label><input class="input" id="newMembers" placeholder="企微 userid，多个用逗号分隔" required>
+          <div class="field-row-heading"><label class="field-label" for="newModelSelect">模型连接</label><button type="button" class="button subtle small" id="newModelManage">管理模型连接</button></div><select class="input" id="newModelSelect"></select><details><summary>运行环境</summary><div id="newEnvironmentFields"></div></details>
+          <div class="form-error" id="createError" role="alert"></div><button class="button primary full-width" id="createSubmit">创建项目 <span data-icon="arrow-right"></span></button>
+        </form>
+      </section>
+      <section id="aboutDialog" class="surface-page document-page" aria-labelledby="aboutTitle" tabindex="-1" hidden>
+        <button class="page-back" data-close="aboutDialog">← 接待台</button><h2 id="aboutTitle">帮助</h2>
+        <div class="about-item"><span data-icon="desk"></span><p><strong>快捷键</strong><span>/ 查找项目 · Esc 返回 · M 接待台</span></p></div>
+        <div class="about-item"><span data-icon="plug"></span><p><strong>远程办公</strong><span>保持本机、Docker 和工作室在线。</span></p></div>
+        <details id="diagnosticsPanel"><summary>诊断</summary><p class="field-help" id="renderStatus">3D 视图</p><button class="button subtle full-width" id="stressButton">100 项目预览</button></details>
+      </section>
+    </div>
+    <div id="fallback" class="fallback" hidden></div>
+  </main>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <noscript><p class="noscript">请启用 JavaScript，以进入DevPort 工作室。</p></noscript>
+</body>
+</html>

@@ -1,0 +1,320 @@
+.computer-desktop #taskForm {
+  position: relative;
+  flex: none;
+  max-height: none;
+  margin: 0;
+  padding: 8px 16px 12px;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  color: #dce0e5;
+  font-family: system-ui, -apple-system, "PingFang SC", sans-serif;
+}
+.composer-box {
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 12px 14px 10px;
+  border: 1px solid #424a53;
+  border-radius: 20px;
+  background: #242d36;
+  box-shadow: 0 2px 8px #00000014;
+}
+.composer-box:focus-within { border-color: #7d8995; }
+#taskForm #taskPrompt {
+  display: block;
+  width: 100%;
+  height: 28px;
+  min-height: 28px;
+  max-height: 152px;
+  padding: 2px 2px 4px;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #f1f3f5;
+  font: 13px/1.7 system-ui, -apple-system, "PingFang SC", sans-serif;
+  resize: none;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #67717b transparent;
+}
+#taskForm #taskPrompt:focus-visible { outline: none; }
+#taskForm #taskPrompt::placeholder { color: #a4abb3; }
+#taskForm .composer-footer { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; margin-top: 8px; min-width: 0; }
+#taskForm .composer-note { display: block; min-width: 0; margin: 0; color: #a9b1bb; font-size: 10px; line-height: 1.5; }
+#taskForm .composer-note:empty { display: none; }
+.composer-goal-status { display: inline-flex; align-items: center; gap: 5px; flex: none; color: #96928a; font-size: 10px; white-space: nowrap; }
+.composer-goal-status .icon { width: 13px; height: 13px; }
+.composer-goal-divider { width: 1px; height: 16px; flex: none; margin: 0 1px; background: #e5e2dc; }
+.composer-goal-mode {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+  padding: 4px 7px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: #625e58;
+  font: 10px/1.4 system-ui, -apple-system, "PingFang SC", sans-serif;
+  white-space: nowrap;
+}
+.composer-goal-mode:hover,
+.composer-goal-mode:focus-visible { outline: none; border-color: #e4e1db; background: #f2f1ee; color: #292621; }
+.composer-goal-target,
+.composer-goal-cancel { display: inline-grid; place-items: center; width: 15px; height: 15px; flex: none; }
+.composer-goal-target .icon { width: 13px; height: 13px; }
+.composer-goal-cancel { display: none; border-radius: 50%; background: #8a8a86; color: #fff; }
+.composer-goal-cancel .icon { width: 9px; height: 9px; }
+.composer-goal-mode:hover .composer-goal-target,
+.composer-goal-mode:focus-visible .composer-goal-target { display: none; }
+.composer-goal-mode:hover .composer-goal-cancel,
+.composer-goal-mode:focus-visible .composer-goal-cancel { display: inline-grid; }
+.composer-goal-status[hidden],
+.composer-goal-divider[hidden],
+.composer-goal-mode[hidden] { display: none; }
+#taskForm.goal-mode .composer-box { padding-bottom: 8px; }
+#taskForm.goal-mode #taskPrompt { min-height: 56px; }
+.composer-goal-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  max-width: 760px;
+  min-width: 0;
+  margin: 0 auto 5px;
+  padding: 5px 6px 5px 10px;
+  border: 1px solid #e3e0da;
+  border-radius: 14px;
+  background: #f8f7f4;
+  box-shadow: 0 4px 15px #2f2c2610;
+  color: #4a4640;
+  font: 11px/1.5 system-ui, -apple-system, "PingFang SC", sans-serif;
+}
+.composer-goal-bar[hidden] { display: none; }
+.composer-goal-summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  padding: 4px 2px 4px 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+}
+.composer-goal-summary:hover { color: #23211e; }
+.composer-goal-summary .icon { width: 15px; height: 15px; flex: none; color: #8b867e; }
+.composer-goal-summary strong { flex: none; font-size: 11px; font-weight: 600; white-space: nowrap; }
+.composer-goal-objective { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #777169; }
+.composer-goal-time-separator { flex: none; color: #aaa49a; }
+.composer-goal-elapsed { flex: none; color: #8c867d; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.composer-goal-actions { display: flex; align-items: center; gap: 1px; flex: none; }
+.composer-goal-action {
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #8d877f;
+}
+.composer-goal-action:hover:not(:disabled) { background: #ebe8e2; color: #322f2a; }
+.composer-goal-action:disabled { opacity: .4; }
+.composer-goal-action .icon { width: 14px; height: 14px; }
+#taskForm #composerAdd { display: grid; place-items: center; width: 28px; height: 28px; flex: 0 0 28px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #d0d8df; }
+#taskForm #composerAdd:hover:not(:disabled), #taskForm #composerAdd[aria-expanded="true"] { background: #ffffff12; color: #fff; }
+#taskForm #composerAdd:disabled { opacity: .38; }
+#taskForm #composerAdd .icon { width: 17px; height: 17px; }
+.composer-draft-context { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 7px; }
+.composer-plan-mode { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border: 1px solid #526c7d; border-radius: 999px; background: #20333f; color: #bed7e5; font: 10px/1.5 system-ui, -apple-system, "PingFang SC", sans-serif; }
+.composer-plan-mode:hover { border-color: #7893a5; color: #eef8ff; }
+.composer-attachments { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.composer-attachment { display: inline-flex; align-items: center; gap: 6px; max-width: 260px; padding: 4px 5px 4px 7px; border: 1px solid #3f505d; border-radius: 8px; background: #17242d; color: #c7d4de; font: 10px/1.5 system-ui, -apple-system, "PingFang SC", sans-serif; }
+.composer-attachment > span:not(.composer-attachment-remove) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.composer-attachment .icon { width: 13px; height: 13px; flex: none; color: #99b4c5; }
+.composer-attachment-remove { display: grid; place-items: center; width: 17px; height: 17px; flex: none; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #94a6b3; }
+.composer-attachment-remove:hover { background: #ffffff12; color: #fff; }
+.composer-attachment-remove .icon { width: 10px; height: 10px; }
+.composer-attachment.uploading { opacity: .62; }
+#taskForm .member-select { flex: 0 1 auto; }
+#taskForm .member-select select { width: 100%; max-width: 100px; }
+#composerModel { display: flex; align-items: center; gap: 4px; min-width: 0; max-width: 45%; margin-left: auto; padding: 5px 4px; border: 0; border-radius: 6px; background: none; color: #b7bfc8; font-size: 11px; }
+#composerCodex { display: flex; align-items: center; gap: 4px; min-width: 0; max-width: 36%; margin-left: auto; padding: 5px 7px; border: 1px solid #3d4852; border-radius: 999px; background: #1d262e; color: #c8d2da; font-size: 10px; white-space: nowrap; }
+#composerCodex:hover:not(:disabled), #composerCodex[aria-expanded="true"] { border-color: #66737f; color: #f1f3f5; background: #29343e; }
+#composerCodex .icon { width: 12px; height: 12px; flex: none; }
+#composerCodexName { overflow: hidden; text-overflow: ellipsis; }
+#composerModelName { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#composerModel:hover:not(:disabled) { color: #f1f3f5; background: #ffffff0a; }
+#composerModel .icon { width: 12px; height: 12px; transform: rotate(90deg); }
+#taskForm #sendTask { width: 32px; height: 32px; padding: 0; margin: 0; border: 0; border-radius: 50%; background: #eff1f3; color: #20262c; flex: 0 0 32px; }
+#taskForm #sendTask:hover:not(:disabled) { background: #fff; }
+#taskForm #sendTask:disabled { opacity: 1; background: #3c454e; color: #8b959f; }
+#taskForm #sendTask .icon { width: 19px; height: 19px; stroke-width: 1.8; }
+#taskForm #taskError { max-width: 860px; margin: 8px auto 0; color: #e4b4a9; }
+.codex-options { width: 100%; max-width: 860px; max-height: min(420px, 52vh); margin: 0 auto 8px; padding: 14px; overflow: auto; border: 1px solid #414b55; border-radius: 14px; background: #1c252d; box-shadow: 0 14px 36px #0008; color: #d9e0e6; font-family: system-ui, -apple-system, "PingFang SC", sans-serif; }
+.codex-options-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.codex-options-heading strong { font-size: 13px; font-weight: 600; }
+.codex-options-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.codex-option-field { display: grid; gap: 5px; min-width: 0; }
+.codex-option-field span { color: #9eacb7; font-size: 10px; }
+.codex-option-field select, .codex-option-field input { width: 100%; min-width: 0; padding: 8px 9px; border: 1px solid #3d4953; border-radius: 7px; background: #121a21; color: #e4e9ed; font: 11px/1.4 system-ui, sans-serif; }
+.codex-options-note { margin: 10px 0 0; color: #91a1ad; font-size: 10px; line-height: 1.7; }
+.composer-menu { position: absolute; left: 50%; bottom: calc(100% + 6px); z-index: 30; width: min(860px, calc(100% - 32px)); max-height: min(520px, 68vh); overflow: auto; transform: translateX(-50%); border: 1px solid #45515c; border-radius: 15px; background: #1b252e; box-shadow: 0 18px 45px #0009; color: #dce5eb; font-family: system-ui, -apple-system, "PingFang SC", sans-serif; }
+.composer-menu-section { padding: 8px; border-bottom: 1px solid #2c3a45; }
+.composer-menu-section:last-child { border-bottom: 0; }
+.composer-menu-label { padding: 5px 9px 6px; color: #8fa1af; font-size: 10px; font-weight: 600; letter-spacing: .04em; }
+.composer-menu-item { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 7px 9px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: #dce5eb; text-align: left; }
+.composer-menu-item:hover, .composer-menu-item[data-active="true"] { border-color: #374752; background: #27343e; }
+.composer-menu-item:disabled { opacity: .42; }
+.composer-menu-item > .icon { width: 17px; height: 17px; flex: none; color: #adbdc9; }
+.composer-menu-copy { display: grid; gap: 1px; min-width: 0; }
+.composer-menu-copy strong { font-size: 12px; font-weight: 500; }
+.composer-menu-copy small { color: #91a4b3; font-size: 10px; line-height: 1.5; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.composer-menu-empty { margin: 0; padding: 12px 10px; color: #91a4b3; font-size: 11px; }
+.composer-menu-search { width: calc(100% - 18px); margin: 2px 9px 8px; padding: 9px 10px; border: 1px solid #3d4d59; border-radius: 8px; background: #121c24; color: #e8eef2; font: 11px/1.5 system-ui, sans-serif; }
+.composer-menu-search:focus { outline: 1px solid #607789; }
+.composer-menu-path { display: flex; align-items: center; gap: 6px; padding: 3px 9px 7px; color: #8fa1af; font: 10px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+.composer-menu-path button { width: 22px; height: 22px; padding: 0; border: 1px solid #3a4a56; border-radius: 5px; background: #18232c; color: #bdcbd5; }
+.composer-menu-path .icon { width: 12px; height: 12px; display: inline; vertical-align: -2px; }
+.composer-menu-path > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.composer-menu-file-list { display: grid; gap: 2px; }
+.composer-menu-back { display: grid; place-items: center; width: 22px; height: 22px; flex: none; padding: 0; border: 1px solid #3a4a56; border-radius: 5px; background: #18232c; color: #bdcbd5; }
+.composer-menu-back:hover { border-color: #536976; color: #fff; }
+.composer-menu-back .icon { width: 12px; height: 12px; }
+.composer-menu-check { margin-left: auto; color: #9ed2c5; font-size: 14px; }
+@container (max-width: 450px) {
+  .computer-desktop #taskForm { padding: 6px 9px 9px; }
+  .composer-box { padding: 10px 10px 8px; border-radius: 17px; }
+  #taskForm #taskPrompt { font-size: 12px; }
+  #taskForm .composer-footer { gap: 6px; }
+  #taskForm .composer-note { font-size: 9px; }
+  #composerModel { font-size: 10px; }
+  #composerCodex { max-width: 42%; padding: 5px; font-size: 9px; }
+  #taskForm #composerAdd { width: 25px; height: 25px; flex-basis: 25px; }
+  .composer-menu { width: calc(100% - 18px); }
+  .codex-options { padding: 11px; }
+  .codex-options-grid { grid-template-columns: 1fr; }
+}
+
+/* Codex desktop composer and popovers */
+.computer-desktop[data-app="tasks"] #taskForm { color: var(--codex-copy); }
+.computer-desktop[data-app="tasks"] .composer-box { border: 1px solid transparent; border-radius: 20px; background: linear-gradient(#fdfcf9, #fdfcf9) padding-box, linear-gradient(105deg, #e2c8bd, #ded7e6 48%, #d2e1e3) border-box; box-shadow: 0 7px 22px #4b403316; }
+.computer-desktop[data-app="tasks"] .composer-box:focus-within { box-shadow: 0 8px 26px #4b403320; }
+.computer-desktop[data-app="tasks"] #taskForm #taskPrompt { color: var(--codex-ink); }
+.computer-desktop[data-app="tasks"] #taskForm #taskPrompt::placeholder { color: #9c9489; }
+.computer-desktop[data-app="tasks"] #taskForm .composer-note { color: var(--codex-muted); }
+.computer-desktop[data-app="tasks"] #taskForm #composerAdd { color: #5c554c; }
+.computer-desktop[data-app="tasks"] #taskForm #composerAdd:hover:not(:disabled),
+.computer-desktop[data-app="tasks"] #taskForm #composerAdd[aria-expanded="true"] { background: #ece7df; color: #29241f; }
+.computer-desktop[data-app="tasks"] #taskForm .member-select { color: #81786d; }
+.computer-desktop[data-app="tasks"] #taskForm .member-select select { color: #514a42; }
+.computer-desktop[data-app="tasks"] #composerModel { color: #6f675e; }
+.computer-desktop[data-app="tasks"] #composerModel:hover:not(:disabled) { color: #2d2823; background: #f0ece5; }
+.computer-desktop[data-app="tasks"] #composerCodex { border-color: #ddd6cc; background: #f5f2ec; color: #514a42; }
+.computer-desktop[data-app="tasks"] #composerCodex:hover:not(:disabled),
+.computer-desktop[data-app="tasks"] #composerCodex[aria-expanded="true"] { border-color: #cec6ba; background: #ebe6de; color: #2a2520; }
+.computer-desktop[data-app="tasks"] #taskForm #sendTask { background: #26231f; color: #fff; }
+.computer-desktop[data-app="tasks"] #taskForm #sendTask:hover:not(:disabled) { background: #11100e; }
+.computer-desktop[data-app="tasks"] #taskForm #sendTask:disabled { background: #e4dfd7; color: #aaa196; }
+.computer-desktop[data-app="tasks"] #taskForm #taskError { color: #9e4d43; }
+.computer-desktop[data-app="tasks"] .composer-draft-context { color: #6b6359; }
+.computer-desktop[data-app="tasks"] .composer-plan-mode { border-color: #cfc5b8; background: #f1ede6; color: #5e554a; }
+.computer-desktop[data-app="tasks"] .composer-plan-mode:hover { border-color: #bbb0a2; color: #2e2923; }
+.computer-desktop[data-app="tasks"] .composer-attachment { border-color: #ddd6cc; background: #f5f2ec; color: #514a42; }
+.computer-desktop[data-app="tasks"] .composer-attachment .icon { color: #7e756a; }
+.computer-desktop[data-app="tasks"] .composer-attachment-remove { color: #8c8378; }
+.computer-desktop[data-app="tasks"] .composer-attachment-remove:hover { background: #e9e4dc; color: #2e2923; }
+.computer-desktop[data-app="tasks"] .codex-options { border-color: #ddd6cc; background: #fbfaf7; color: #453f38; box-shadow: 0 14px 36px #4b403326; }
+.computer-desktop[data-app="tasks"] .codex-options .codex-options-heading,
+.computer-desktop[data-app="tasks"] .codex-options strong { color: #2f2a25; }
+.computer-desktop[data-app="tasks"] .codex-options select,
+.computer-desktop[data-app="tasks"] .codex-options input { border-color: #d9d2c7; background: #fffefa; color: #37322c; }
+.computer-desktop[data-app="tasks"] .codex-options .codex-options-note { color: #81786d; }
+.computer-desktop[data-app="tasks"] .composer-menu { border-color: #ddd6cc; background: #fbfaf7; color: #3d3832; box-shadow: 0 18px 45px #40372b26; }
+.computer-desktop[data-app="tasks"] .composer-menu-section { border-color: #e5dfd5; }
+.computer-desktop[data-app="tasks"] .composer-menu-label { color: #978e83; }
+.computer-desktop[data-app="tasks"] .composer-menu-item { color: #433d36; }
+.computer-desktop[data-app="tasks"] .composer-menu-item:hover,
+.computer-desktop[data-app="tasks"] .composer-menu-item[data-active="true"] { border-color: #ded7cd; background: #efebe4; }
+.computer-desktop[data-app="tasks"] .composer-menu-item > .icon { color: #756c61; }
+.computer-desktop[data-app="tasks"] .composer-menu-copy small { color: #8d8479; }
+.computer-desktop[data-app="tasks"] .composer-menu-empty { color: #8d8479; }
+.computer-desktop[data-app="tasks"] .composer-menu-search { border-color: #d9d2c7; background: #fffefa; color: #37322c; }
+.computer-desktop[data-app="tasks"] .composer-menu-path { color: #877e73; }
+.computer-desktop[data-app="tasks"] .composer-menu-path button,
+.computer-desktop[data-app="tasks"] .composer-menu-back { border-color: #d8d1c6; background: #f4f1eb; color: #655d54; }
+.computer-desktop[data-app="tasks"] .composer-menu-path button:hover,
+.computer-desktop[data-app="tasks"] .composer-menu-back:hover { border-color: #bfb5a8; color: #2f2923; }
+.computer-desktop[data-app="tasks"] .composer-menu-check { color: #5e7865; }
+
+/* Keep the composer visually secondary to the conversation. */
+.computer-desktop[data-app="tasks"] #taskForm { padding: 7px 20px 9px; }
+.computer-desktop[data-app="tasks"] .composer-box {
+  max-width: 760px;
+  padding: 10px 12px 8px;
+  border: 1px solid #e2e2de;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 6px 20px #32312d0d, 0 1px 2px #32312d0a;
+}
+.computer-desktop[data-app="tasks"] .composer-box:focus-within { border-color: #cfcfca; box-shadow: 0 8px 24px #32312d12, 0 1px 2px #32312d0d; }
+.computer-desktop[data-app="tasks"] #taskForm #taskPrompt { height: 24px; min-height: 24px; font-size: 13px; line-height: 1.65; }
+.computer-desktop[data-app="tasks"] #taskForm.goal-mode #taskPrompt { height: 56px; min-height: 56px; }
+.computer-desktop[data-app="tasks"] #taskForm #taskPrompt::placeholder { color: #a3a39e; }
+.computer-desktop[data-app="tasks"] #taskForm .composer-footer { gap: 6px; margin-top: 4px; }
+.computer-desktop[data-app="tasks"] #taskForm .composer-note,
+.computer-desktop[data-app="tasks"] #taskForm .member-select { display: none; }
+.computer-desktop[data-app="tasks"] #taskForm #composerAdd { width: 26px; height: 26px; flex-basis: 26px; color: #686863; }
+.computer-desktop[data-app="tasks"] #taskForm #composerAdd:hover:not(:disabled),
+.computer-desktop[data-app="tasks"] #taskForm #composerAdd[aria-expanded="true"] { background: #f0f0ed; color: #2c2c28; }
+.computer-desktop[data-app="tasks"] #taskForm.goal-mode .composer-goal-mode { border-color: #e5e2dc; background: #f1f0ed; color: #302d29; }
+.computer-desktop[data-app="tasks"] #taskForm.goal-mode .composer-goal-mode:hover,
+.computer-desktop[data-app="tasks"] #taskForm.goal-mode .composer-goal-mode:focus-visible { border-color: #d8d4cd; background: #eae8e3; }
+.computer-desktop[data-app="tasks"] .composer-goal-status { color: #a09c94; }
+.computer-desktop[data-app="tasks"] #composerCodex {
+  max-width: none;
+  margin-left: auto;
+  padding: 4px 3px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #777773;
+  font-size: 10px;
+}
+.computer-desktop[data-app="tasks"] #composerCodex:hover:not(:disabled),
+.computer-desktop[data-app="tasks"] #composerCodex[aria-expanded="true"] { border-color: transparent; background: #f0f0ed; color: #2c2c28; }
+.computer-desktop[data-app="tasks"] #composerCodex .icon { width: 11px; height: 11px; }
+.computer-desktop[data-app="tasks"] #composerModel { max-width: 38%; margin-left: 0; padding: 4px 3px; color: #8b8b86; font-size: 10px; }
+.computer-desktop[data-app="tasks"] #composerModel:hover:not(:disabled) { background: #f0f0ed; color: #2c2c28; }
+.computer-desktop[data-app="tasks"] #composerModel { display: none; }
+.computer-desktop[data-app="tasks"] #taskForm #sendTask { width: 28px; height: 28px; flex-basis: 28px; background: #343430; color: #fff; }
+.computer-desktop[data-app="tasks"] #taskForm #sendTask:hover:not(:disabled) { background: #181816; }
+.computer-desktop[data-app="tasks"] #taskForm #sendTask:disabled { background: #3a3a36; color: #bdbdb8; opacity: 1; }
+.computer-desktop[data-app="tasks"] .composer-draft-context { color: #6f6f6a; }
+.computer-desktop[data-app="tasks"] .composer-plan-mode { border-color: #deded9; background: #f4f4f2; color: #595954; }
+.computer-desktop[data-app="tasks"] .composer-attachment { border-color: #e1e1dd; background: #f6f6f4; color: #4e4e49; }
+.computer-desktop[data-app="tasks"] .composer-attachment .icon { color: #777773; }
+.computer-desktop[data-app="tasks"] .composer-menu { border-color: #e2e2de; background: #fff; color: #3b3b37; box-shadow: 0 18px 45px #2c2b2719; }
+.computer-desktop[data-app="tasks"] .composer-menu-section { border-color: #edede9; }
+.computer-desktop[data-app="tasks"] .composer-menu-label { color: #969691; }
+.computer-desktop[data-app="tasks"] .composer-menu-item { color: #41413d; }
+.computer-desktop[data-app="tasks"] .composer-menu-item:hover,
+.computer-desktop[data-app="tasks"] .composer-menu-item[data-active="true"] { border-color: #e8e8e4; background: #f2f2ef; }
+.computer-desktop[data-app="tasks"] .composer-menu-item > .icon { color: #6c6c67; }
+.computer-desktop[data-app="tasks"] .composer-menu-copy small,
+.computer-desktop[data-app="tasks"] .composer-menu-empty,
+.computer-desktop[data-app="tasks"] .composer-menu-path { color: #858580; }
+.computer-desktop[data-app="tasks"] .composer-menu-search { border-color: #deded9; background: #fff; color: #373733; }
+.computer-desktop[data-app="tasks"] .composer-menu-path button,
+.computer-desktop[data-app="tasks"] .composer-menu-back { border-color: #e2e2de; background: #f5f5f2; color: #63635e; }
+.computer-desktop[data-app="tasks"] .codex-options { border-color: #e2e2de; background: #fff; color: #3b3b37; box-shadow: 0 14px 36px #2c2b2717; }
+.computer-desktop[data-app="tasks"] .codex-options .codex-options-heading,
+.computer-desktop[data-app="tasks"] .codex-options strong { color: #2e2e2a; }
+.computer-desktop[data-app="tasks"] .codex-options select,
+.computer-desktop[data-app="tasks"] .codex-options input { border-color: #deded9; background: #fff; color: #373733; }
+.computer-desktop[data-app="tasks"] .codex-options .codex-options-note { color: #797974; }

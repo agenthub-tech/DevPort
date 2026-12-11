@@ -1,0 +1,65 @@
+{
+  "pack": "Ultimate Stylized Nature Pack",
+  "creator": "Quaternius",
+  "sourcePage": "https://poly.pizza/bundle/Ultimate-Stylized-Nature-Pack-zyIyYd9yGr",
+  "downloadUrl": "https://static.poly.pizza/list/zyIyYd9yGr-glb-923486109.zip",
+  "downloadedAt": "2026-12-09",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "commercialUse": true,
+  "attributionRequired": false,
+  "credit": "Ultimate Stylized Nature Pack by Quaternius, via Poly Pizza, CC0 1.0",
+  "archive": {
+    "bytes": 23574002,
+    "sha256": "85e9d44649f3531b2513ac4e6655250ddcdfaff7a6b3731dd5e3fa76beb91e7d"
+  },
+  "textureSize": [1024, 1024],
+  "assets": {
+    "broadleaf-trees.glb": {
+      "sourceFile": "Trees.glb",
+      "bytes": 3408276,
+      "sha256": "2dc587f401a3a86e0e1ee0bb95b4a0293b620b445a26278fcf55b5b68b40b097",
+      "variants": 5,
+      "triangles": 32220,
+      "vertices": 36690,
+      "usedVariants": [1, 3]
+    },
+    "birch-trees.glb": {
+      "sourceFile": "Birch Trees.glb",
+      "bytes": 4194972,
+      "sha256": "f2e47d42052327adb2c232087fdfad06acf091acabad01abf180d342a5de03a8",
+      "variants": 5,
+      "triangles": 27158,
+      "vertices": 31613,
+      "usedVariants": [0, 4]
+    },
+    "maple-trees.glb": {
+      "sourceFile": "Maple Trees.glb",
+      "bytes": 3355280,
+      "sha256": "969af57eca7c117baaa414b95891627d4ce906b56cd2f1bbed6a318303958ad9",
+      "variants": 5,
+      "triangles": 21086,
+      "vertices": 20643,
+      "usedVariants": [0, 2]
+    },
+    "palm-trees.glb": {
+      "sourceFile": "Palm Trees.glb",
+      "bytes": 1120784,
+      "sha256": "70275b7159f1790e2997113ce1373a6abc93dd609a2fa778e6edd5c0d4ba2904",
+      "variants": 5,
+      "triangles": 1920,
+      "vertices": 1557,
+      "usedVariants": [2, 4]
+    },
+    "pine-trees.glb": {
+      "sourceFile": "Pine Trees.glb",
+      "bytes": 2675812,
+      "sha256": "2864d5b2294d0ea2941a2206aa5f22d6aa013d16fa0c7459912a7abb3b5e5218",
+      "variants": 5,
+      "triangles": 10366,
+      "vertices": 7335,
+      "usedVariants": [1, 3]
+    }
+  },
+  "runtimeUse": "Five tree species provide ten fixed outdoor planting sites. Each GLB contains five low-poly variants; DevPort selects two variants per species, normalizes height, and renders them as static scenery."
+}
