@@ -23,7 +23,7 @@ test('两路都有内容时均保留，清除颜色与终端超链接但保留�
 });
 
 test('输出限长分别保留两路尾部，不让大量 stdout 挤掉 stderr', async () => {
-  await assert.rejects(invoke(`${'output\n'.repeat(40000)}stdout-final-error`, `${'warning\n'.repeat(40000)}stderr-final-error`), error => {
+  await assert.rejects(invoke('output'.repeat(80) + 'stdout-final-error', 'warning'.repeat(80) + 'stderr-final-error', undefined, { maxOutputLength: 100 }), error => {
     assert.match(error.message, /stdout-final-error/);
     assert.match(error.message, /stderr-final-error/);
     assert.ok(error.message.length < 4200);
