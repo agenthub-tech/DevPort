@@ -267,7 +267,7 @@ test('ClawBot marks expired credentials for reauthorization and rejects mutual c
   });
   await environment.app.settings.saveWechat(projectId, {
     version: environment.app.settings.value.version,
-    appId: 'wx1234567890abcdef', appSecret: 'wechat-app-secret-001', token: 'wechat-token-001', enabled: true,
+    appId: 'wx-devport-test-app-id', appSecret: 'wechat-app-secret-001', token: 'wechat-token-001', enabled: true,
   });
   await assert.rejects(environment.app.settings.setClawbotEnabled(projectId, {
     version: environment.app.settings.value.version, enabled: true,
