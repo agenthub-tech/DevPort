@@ -113,6 +113,7 @@ export const miseEnvironment = {
   MISE_DATA_DIR: '/workspace/.toolchains',
   MISE_CACHE_DIR: '/workspace/.cache/mise',
   MISE_STATE_DIR: '/workspace/.cache/mise-state',
+  XDG_CACHE_HOME: '/workspace/.cache',
   MISE_CONFIG_DIR: '/opt/devport/empty',
   MISE_SYSTEM_CONFIG_DIR: '/opt/devport/empty',
   MISE_IGNORED_CONFIG_PATHS: '/workspace:/home',

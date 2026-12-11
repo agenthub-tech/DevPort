@@ -51,7 +51,8 @@ test('workspace mutations are serialized; queued and active tasks can be cancell
   await api(`/api/tasks/${second.body.task.id}/cancel`, {});
   assert.equal((await api(`/api/tasks/${second.body.task.id}`)).body.status, 'cancelled');
   await api(`/api/tasks/${first.body.task.id}/cancel`, {});
-  assert.equal((await finishTask(api, first.body.task.id)).status, 'cancelled');
+  const cancelled = await waitFor(async () => (await api(`/api/tasks/${first.body.task.id}`)).body, task => task.status === 'cancelled');
+  assert.equal(cancelled.status, 'cancelled');
   assert.equal((await api('/api/state')).body.approvals[0].status, 'expired');
 });
 
