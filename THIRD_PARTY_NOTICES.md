@@ -9,7 +9,7 @@
 | @wecom/aibot-node-sdk | 1.0.7 | MIT |
 | @xterm/xterm | 6.0.0 | MIT |
 | @xterm/addon-fit | 0.11.0 | MIT |
-| better-sqlite3 | 11.10.0 | MIT |
+| better-sqlite3 | 13.2.0 | MIT |
 | pg | 8.16.3 | MIT |
 | qrcode-generator | 1.4.4 | MIT |
 | semver | 7.8.6 | ISC |
