@@ -10,7 +10,7 @@
 | @xterm/xterm | 6.0.0 | MIT |
 | @xterm/addon-fit | 0.11.0 | MIT |
 | better-sqlite3 | 13.2.0 | MIT |
-| pg | 8.16.3 | MIT |
+| pg | 8.23.1 | MIT |
 | qrcode-generator | 2.0.4 | MIT |
 | semver | 7.8.6 | ISC |
 | tar | 8.1.5 | BlueOak-1.0.0 |
