@@ -129,6 +129,7 @@ test('WeCom user-input approvals can be answered and do not accept implicit appr
   assert.match(replies.at(-1).content, /请使用 \/answer 或 \/skip/);
   await gateway.handle(frame('/answer 1 继续'));
   await waitFor(() => task, item => item.status === 'completed');
+  await waitFor(() => replies, items => items.some(reply => reply.finish && reply.content.includes('收到回答')));
   const final = [...replies].reverse().find(reply => reply.finish && reply.content.includes('收到回答'));
   assert.equal(final.content, '收到回答：继续');
 });

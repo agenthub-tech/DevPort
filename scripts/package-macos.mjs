@@ -133,7 +133,7 @@ export async function packageMacos(root, options) {
     await symlink('/Applications', join(temporary, 'image', 'Applications'));
     await writeFile(join(temporary, 'image', '安装说明.txt'), `DevPort ${version} · macOS 13.5+ · ${options.arch === 'x64' ? 'Intel' : 'Apple Silicon (M 系列)'}\n\n将 DevPort 拖到 Applications，推出磁盘映像，然后在应用程序中打开 DevPort。\n菜单栏图标可打开网页、启停/重启服务、重设密码和退出。\n已包含 Node 与 SQLite；项目开发另需安装并启动 Docker Desktop。\n数据保存在 ~/.devport，升级替换 App 不会删除数据。升级前请备份并退出旧版。\n\n${signed ? '此包使用 Developer ID 签名；公证状态以发行记录为准。' : '本地开发包：仅 ad-hoc 签名，未经 Apple 公证。下载后可能被 Gatekeeper 阻止；不要关闭系统安全保护。正式分发须先签名并公证。'}\n\n许可证、完整文档位于 DevPort.app/Contents/Resources/payload。\n`);
     console.log('Creating DMG');
-    await execute('hdiutil', ['create', '-volname', `DevPort ${version}`, '-srcfolder', join(temporary, 'image'), '-format', 'UDZO', '-fs', 'HFS+', '-ov', archive], { timeout: 180000 });
+    await execute('hdiutil', ['create', '-volname', `DevPort ${version}`, '-srcfolder', join(temporary, 'image'), '-format', 'UDZO', '-fs', 'HFS+', '-ov', '-nospotlight', archive], { timeout: 600000 });
     if (signed) await execute('codesign', ['--force', '--sign', options.identity, '--timestamp', archive]);
     if (options.notaryProfile) {
       const result = JSON.parse((await execute('xcrun', ['notarytool', 'submit', archive, '--keychain-profile', options.notaryProfile, '--wait', '--output-format', 'json'], { timeout: 1800000 })).stdout);
