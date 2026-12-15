@@ -1,7 +1,21 @@
-import { mkdir, cp, readFile, writeFile, chmod, rm } from 'node:fs/promises';
+import { mkdir, cp, readdir, readFile, writeFile, chmod, rm } from 'node:fs/promises';
 import { dirname, join, delimiter } from 'node:path';
 import { execute } from '../src/process.mjs';
 import { sourceFiles } from './package-source.mjs';
+
+// better-sqlite3 13 ships every platform in one package. Only the target
+// binary can be included in the architecture checks and signed app.
+export async function selectSqlitePrebuild(directory, { platform, arch }) {
+  const target = `${platform}-${arch}.node`;
+  const files = await readdir(directory, { withFileTypes: true }).catch(error => {
+    if (error.code === 'ENOENT') return [];
+    throw error;
+  });
+  for (const file of files) {
+    if (file.name.endsWith('.node') && file.name !== target) await rm(join(directory, file.name));
+  }
+  return files.some(file => file.name === target && file.isFile());
+}
 
 export async function stagePersonal(root, directory, { node, runtime, cross = false }) {
   const app = join(directory, 'app');
@@ -38,15 +52,13 @@ export async function stagePersonal(root, directory, { node, runtime, cross = fa
   await execute(installer, [join(dirname(node), '../lib/node_modules/npm/bin/npm-cli.js'), 'ci', '--omit=dev', '--no-audit', '--no-fund', ...(cross ? ['--ignore-scripts'] : [])], { cwd: app, env, timeout: 300000 });
   if (cross) {
     const lock = JSON.parse(await readFile(join(app, 'package-lock.json'), 'utf8'));
-    const unexpected = Object.entries(lock.packages).filter(([name, info]) => info.hasInstallScript && !info.dev && name !== 'node_modules/better-sqlite3');
+    const unexpected = Object.entries(lock.packages).filter(([, info]) => info.hasInstallScript && !info.dev);
     if (unexpected.length) throw new Error(`跨架构打包遇到未审查的安装脚本：${unexpected.map(([name]) => name).join(', ')}`);
-    try {
-      await execute(installer, [join(app, 'node_modules/prebuild-install/bin.js'), `--platform=${runtime.platform}`, `--arch=${runtime.arch}`, `--target=${runtime.version}`, '--runtime=node'], { cwd: join(app, 'node_modules/better-sqlite3'), env, timeout: 300000 });
-    } catch {
-      console.log(`Building SQLite from locked sources for ${runtime.platform}/${runtime.arch}, Node ${runtime.version}`);
-      await execute(installer, [join(dirname(node), '../lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js'), 'rebuild', '--release', `--arch=${runtime.arch}`, `--target=${runtime.version}`], { cwd: join(app, 'node_modules/better-sqlite3'), env, timeout: 600000 });
-    }
-    const buildDirectory = join(app, 'node_modules/better-sqlite3/build');
+    const sqlite = join(app, 'node_modules/better-sqlite3');
+    if (await selectSqlitePrebuild(join(sqlite, 'prebuilds'), runtime)) return;
+    console.log(`Building SQLite from locked sources for ${runtime.platform}/${runtime.arch}, Node ${runtime.version}`);
+    await execute(installer, [join(dirname(node), '../lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js'), 'rebuild', '--release', '--force_build=1', `--arch=${runtime.arch}`, `--target=${runtime.version}`], { cwd: sqlite, env, timeout: 600000 });
+    const buildDirectory = join(sqlite, 'build');
     const binary = await readFile(join(buildDirectory, 'Release/better_sqlite3.node'));
     await rm(buildDirectory, { recursive: true, force: true });
     await mkdir(join(buildDirectory, 'Release'), { recursive: true });

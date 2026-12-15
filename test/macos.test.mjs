@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, rm, readFile, access } from 'node:fs/promises';
+import { mkdtemp, rm, readFile, access, readdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { spawn } from 'node:child_process';
@@ -9,6 +9,7 @@ import { once } from 'node:events';
 import { createServer } from 'node:net';
 import { launchPersonal } from '../src/personal-launcher.mjs';
 import { macOptions, infoPlist } from '../scripts/package-macos.mjs';
+import { selectSqlitePrebuild } from '../scripts/personal-bundle.mjs';
 
 async function temporary(context) {
   const directory = await mkdtemp(join(tmpdir(), 'devport-desktop-test-'));
@@ -105,6 +106,21 @@ test('端口冲突返回明确错误，不覆盖正在使用的端口', { timeou
   assert.match((await launcher.next('error')).message, /端口/);
   assert.deepEqual(await launcher.closed, [1, null]);
   assert.equal(server.listening, true);
+});
+
+test('macOS 打包只保留目标架构的 SQLite 预构建文件，缺失时回退到源码编译', async context => {
+  for (const arch of ['arm64', 'x64']) {
+    const directory = await temporary(context);
+    for (const name of ['darwin-x64.node', 'darwin-arm64.node', 'linux-x64.node', 'LICENSE']) {
+      await writeFile(join(directory, name), name);
+    }
+    const target = `darwin-${arch}.node`;
+    assert.equal(await selectSqlitePrebuild(directory, { platform: 'darwin', arch }), true);
+    assert.deepEqual((await readdir(directory)).sort(), ['LICENSE', target]);
+    assert.equal(await readFile(join(directory, target), 'utf8'), target);
+    await rm(join(directory, target));
+    assert.equal(await selectSqlitePrebuild(directory, { platform: 'darwin', arch }), false);
+  }
 });
 
 test('macOS 打包严格区分芯片、版本和签名，原生 App 常驻菜单栏', () => {
