@@ -45,7 +45,7 @@ test('real personal Docker prepares Node/Python, preserves files across lifecycl
   assert.ok(original.Mounts.every(mount => !mount.Source.includes('docker.sock')));
   assert.equal(workspace.status, 'ready');
   assert.equal(workspace.toolchains.frontend.node.home, '/usr/local');
-  const locked = JSON.stringify(workspace.toolchains);
+  const locked = structuredClone(workspace.toolchains);
   await app.runtime.run(workspace, '.venv/bin/python', ['--version'], { cwd: '/workspace/repos/backend' });
   await writeFile(join(app.runtime.root(workspace), 'files', 'repos', 'frontend', 'retained.txt'), 'keep this uncommitted file\n');
   for (const action of ['stop', 'start', 'rebuild']) await app.personal.workspaceAction(project.id, { action, confirm: true });
@@ -62,7 +62,7 @@ test('real personal Docker prepares Node/Python, preserves files across lifecycl
   await restored.personal.workspaceAction(project.id, { action: 'rebuild', confirm: true });
   assert.equal(restoredWorkspace.status, 'ready');
   await restored.personal.workspaceAction(project.id, { action: 'initialize' });
-  assert.equal(JSON.stringify(restoredWorkspace.toolchains), locked);
+  assert.deepEqual(restoredWorkspace.toolchains, locked);
   assert.equal((await app.runtime.inspect(workspace)).running, false);
   assert.equal((await restored.runtime.inspect(restoredWorkspace)).running, true);
   assert.equal(await readFile(join(restored.runtime.root(restoredWorkspace), 'files', 'repos', 'frontend', 'retained.txt'), 'utf8'), 'keep this uncommitted file\n');
