@@ -9,11 +9,11 @@
 | @wecom/aibot-node-sdk | 1.0.7 | MIT |
 | @xterm/xterm | 6.0.0 | MIT |
 | @xterm/addon-fit | 0.11.0 | MIT |
-| better-sqlite3 | 11.10.0 | MIT |
+| better-sqlite3 | 13.2.0 | MIT |
 | pg | 8.23.1 | MIT |
-| qrcode-generator | 1.4.4 | MIT |
+| qrcode-generator | 2.0.4 | MIT |
 | semver | 7.8.6 | ISC |
-| tar | 8.1.2 | BlueOak-1.0.0 |
+| tar | 8.1.5 | BlueOak-1.0.0 |
 | three | 0.187.0 | MIT |
 | ws | 8.23.1 | MIT |
 | esbuild | 0.28.2 | MIT |
@@ -31,9 +31,9 @@
 
 “Ultimate Stylized Nature Pack” by Quaternius, via Poly Pizza, CC0 1.0。DevPort 选取其中五种低多边形树（阔叶、桦树、枫树、棕榈、松树），每种包含五个变体及 1024 × 1024 内嵌纹理；场景固定使用其中十个变体作为室外树木，可商用、修改和再分发。CC0 不要求署名，DevPort 保留来源页面、下载地址、压缩包与逐文件 SHA-256、三角形数和授权说明；来源名称不代表 Quaternius 或 Poly Pizza 对 DevPort 的背书。详细记录见 `client/assets/trees/LICENSE.txt` 和 `client/assets/trees/manifest.json`。
 
-`tar` 8.1.2 要求 Node.js 22 或更新版本；项目运行与构建最低版本随之调整为 Node.js 22。
+当前锁定的 `tar` 要求 Node.js 22 或更新版本，项目运行与构建的最低版本为 Node.js 22。
 
-本次安装树核对发现 6 个生产依赖只声明 MIT、没有独立 LICENSE 文件：`@wecom/aibot-node-sdk`、`agent-base`、`https-proxy-agent`、`pg-types`、`pgpass`、`qrcode-generator`。`agent-base`、`https-proxy-agent`、`pg-types`、`pgpass` 的 README 包含完整 MIT 条款，`qrcode-generator` 的源码头包含 MIT 条款；企业微信 SDK 1.0.7 的 npm 包和上游公开仓库均只声明 MIT，没有提供独立许可文本。再分发包含该 SDK 的 DMG 或镜像前，发行者必须保存上游许可声明并确认版权/归属要求，不能把本说明视为已补齐该组件的完整许可文本。esbuild 仅在构建时使用，不进入个人运行包。
+本次安装树核对发现 6 个生产依赖只声明 MIT、没有独立 LICENSE 文件：`@wecom/aibot-node-sdk`、`agent-base`、`https-proxy-agent`、`pg-types`、`pgpass`、`qrcode-generator`。`agent-base`、`https-proxy-agent`、`pg-types`、`pgpass` 的 README 包含完整 MIT 条款。`qrcode-generator` 的源码头保留了版权声明和 MIT 许可证链接。企业微信 SDK 1.0.7 的 npm 包和上游公开仓库均只声明 MIT，没有提供独立许可文本。再分发包含该 SDK 的 DMG 或镜像前，发行者必须保存上游许可声明并确认版权/归属要求，不能把本说明视为已补齐该组件的完整许可文本。esbuild 仅在构建时使用，不进入个人运行包。
 
 ## 运行时与开发镜像
 
