@@ -1,0 +1,117 @@
+name: Release
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require the tested tip of main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            [[ "$GITHUB_REF" == refs/heads/main ]]
+          else
+            [[ "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          fi
+          repo="repos/$GITHUB_REPOSITORY"
+          [[ "$(gh api "$repo/commits/main" --jq .sha)" == "$GITHUB_SHA" ]]
+          runs="$repo/actions/workflows/ci.yml/runs?branch=main&event=push&head_sha=$GITHUB_SHA&per_page=1"
+          if [[ "$(gh api "$runs" --jq '.workflow_runs[0].conclusion')" != success ]]; then
+            echo "::error::Wait for CI on this main commit to pass, then re-run Release."
+            exit 1
+          fi
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Validate package, lockfile and changelog
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            npm run release:check -- "$GITHUB_REF_NAME"
+          else
+            npm run release:check
+          fi
+
+  macos:
+    needs: validate
+    uses: ./.github/workflows/macos.yml
+
+  assemble:
+    needs: macos
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run package:source
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: devport-macos-*-unsigned
+          merge-multiple: true
+          path: .data/releases
+      - name: Verify native reports and prepare checksums
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            node scripts/release.mjs assemble "$GITHUB_REF_NAME"
+          else
+            node scripts/release.mjs assemble
+          fi
+          cd .data/candidate
+          sha256sum --check SHA256SUMS
+      - uses: actions/upload-artifact@v7
+        with:
+          name: devport-release-candidate
+          path: .data/candidate/*
+          if-no-files-found: error
+          retention-days: 14
+
+  draft:
+    if: github.event_name == 'push' && github.ref_type == 'tag' && !github.event.deleted
+    needs: assemble
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      # Do not check out the repository or run project code with write access.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: devport-release-candidate
+          path: candidate
+      - name: Create an unpublished draft for the existing tag
+        working-directory: candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          repo="repos/$GITHUB_REPOSITORY"
+          [[ "$(gh api "$repo/commits/main" --jq .sha)" == "$GITHUB_SHA" ]]
+          [[ "$(gh api "$repo/commits/$GITHUB_REF_NAME" --jq .sha)" == "$GITHUB_SHA" ]]
+          sha256sum --check SHA256SUMS
+          version="${GITHUB_REF_NAME#v}"
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
+            --verify-tag --draft --title "DevPort $version" --notes-file RELEASE_NOTES.md \
+            "devport-source-$version.tgz" "DevPort-$version-macOS-x64.dmg" \
+            "DevPort-$version-macOS-arm64.dmg" THIRD_PARTY_NOTICES.md RELEASE_NOTES.md SHA256SUMS

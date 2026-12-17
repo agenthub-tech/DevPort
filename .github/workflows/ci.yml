@@ -1,8 +1,12 @@
 name: CI
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 permissions:
   contents: read
 jobs:
@@ -22,9 +26,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
-      - run: npm test
-      - run: npm run build
-      - run: npm run package:source
+      - run: npm test # pretest builds the frontend
+      - if: matrix.node == 24
+        run: npm run package:source
   postgres:
     runs-on: ubuntu-latest
     timeout-minutes: 15
