@@ -4,19 +4,21 @@
 
 ## 直接 npm 依赖
 
-| 组件 | 锁定版本 | 许可证 |
-| --- | --- | --- |
-| @wecom/aibot-node-sdk | 1.0.7 | MIT |
-| @xterm/xterm | 6.0.0 | MIT |
-| @xterm/addon-fit | 0.11.0 | MIT |
-| better-sqlite3 | 13.2.0 | MIT |
-| pg | 8.23.1 | MIT |
-| qrcode-generator | 2.0.4 | MIT |
-| semver | 7.8.6 | ISC |
-| tar | 8.1.5 | BlueOak-1.0.0 |
-| three | 0.187.0 | MIT |
-| ws | 8.23.1 | MIT |
-| esbuild | 0.28.2 | MIT |
+源码在 `package-lock.json` 中锁定版本。本表记录审核过的许可证。开发时执行 `npm ci` 和 `npm run notices`，可生成含精确版本的声明。
+
+| 组件 | 许可证 |
+| --- | --- |
+| @wecom/aibot-node-sdk | MIT |
+| @xterm/xterm | MIT |
+| @xterm/addon-fit | MIT |
+| better-sqlite3 | MIT |
+| pg | MIT |
+| qrcode-generator | MIT |
+| semver | ISC |
+| tar | BlueOak-1.0.0 |
+| three | MIT |
+| ws | MIT |
+| esbuild | MIT |
 
 以上来自锁定安装包的元数据，不是完整 SBOM。传递依赖见 package-lock.json；重分发时保留包内 LICENSE、COPYING、NOTICE 及要求的声明。升级依赖后重新核验此清单和传递依赖，不以“MIT 为主”代替逐项核验。
 

@@ -10,7 +10,7 @@
 npm ci
 npm run check
 npm test
-npm run build
+npm run package:source
 ```
 
 个人版用 `npm run personal -- --data=/绝对路径/独立开发目录`；需要 Docker。不要使用自己的日常工作室数据做破坏性验证。
@@ -40,6 +40,29 @@ npm run test:personal-docker
 ## 提交改动
 
 较大的需求先开 Issue 讨论边界。PR 写明问题、方案、验证命令、兼容性和未完成项；用脱敏截图说明界面修改。涉及安全问题不要开公开 Issue，见 SECURITY.md。
+
+从最新 `main` 创建短期分支。没有写权限的贡献者先 Fork，以下示例的 `origin` 指自己有权限推送的仓库。使用 Fork 时先与上游同步。
+
+```bash
+git switch main
+git pull --ff-only origin main
+git switch -c fix/workspace-startup
+# 完成修改和上面的本地验证后，只暂存本次改动
+git add -p
+git diff --cached
+git commit -m "fix: 修复工作空间启动失败"
+git push -u origin HEAD
+```
+
+1. 向 `agenthub-tech/DevPort:main` 提交 PR。未完成的改动可先用草稿。新文件需另外执行 `git add 文件路径`。用户可见的变更写入 [CHANGELOG.md](CHANGELOG.md) 的「未发布」。
+2. 每次更新 PR 会取消同一 PR 的旧一轮检查。分支须与 `main` 同步，并通过 `checks (22)`、`checks (24)`、`postgres`、`workspace`。修改代码、运行时或打包配置等还会触发 macOS 双架构验证，触发时请等两项都通过。
+3. 维护者核对改动和测试，解决所有评审讨论。当前单人维护允许零人批准，仍须走 PR。建议 Squash and merge。合并后仓库内的来源分支自动删除，在 Actions 复查 `main` 的 CI。
+
+### 维护依赖
+
+每周检查 Dependabot PR。对修改同一锁文件的 PR 逐个合并，每次先把下一个分支更新到最新 `main` 并等新提交的检查。失败时先看首个报错，只对临时故障重跑。
+
+直接依赖保持精确版本。仅版本变化时，`npm ci` 后运行 `npm run notices` 核对 `.data/reports/THIRD_PARTY_NOTICES.md`。新增、删除依赖或变更许可证时，先审核上游条款和传递依赖，再改[第三方声明](THIRD_PARTY_NOTICES.md)中的组件与许可证表。正式发版参照[版本发布流程](docs/release.md)。
 
 贡献者应有权提交相关代码。除明确另行约定外，提交给本项目的贡献按 Apache-2.0 授权；不要复制许可证不兼容或归属不明的代码。保持尊重、就事论事，不发布他人的隐私信息。维护者可关闭包含骚扰、歧视或泄露隐私的讨论。
 

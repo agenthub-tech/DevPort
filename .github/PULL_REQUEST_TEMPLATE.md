@@ -4,8 +4,9 @@
 
 ## 验证
 - [ ] npm run check
-- [ ] npm test
-- [ ] npm run build（前端修改）
+- [ ] npm test（含前端构建）
+- [ ] 涉及依赖时已检查 npm run notices 和许可证变化
+- [ ] 涉及用户可见变化时已更新 CHANGELOG.md 的「未发布」
 - [ ] 已说明未执行的集成测试及原因
 - [ ] 已更新相关文档，未包含凭证、用户数据或运行产物
 

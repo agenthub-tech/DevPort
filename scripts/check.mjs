@@ -1,6 +1,8 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { execute } from '../src/process.mjs';
+import { buildNotices } from './notices.mjs';
+import { checkRelease } from './release.mjs';
 
 async function check(directory) {
   for (const entry of await readdir(directory, { withFileTypes: true })) {
@@ -15,10 +17,6 @@ const manifest = JSON.parse(await readFile('package.json', 'utf8'));
 const lock = JSON.parse(await readFile('package-lock.json', 'utf8'));
 if (manifest.license !== 'Apache-2.0' || lock.packages[''].license !== manifest.license) throw new Error('项目许可证与锁文件不一致。');
 if (manifest.private !== true) throw new Error('package.json 必须保持 private，避免误发布 npm。');
-const notices = await readFile('THIRD_PARTY_NOTICES.md', 'utf8');
-for (const name of Object.keys({ ...manifest.dependencies, ...manifest.devDependencies })) {
-  const dependency = JSON.parse(await readFile(join('node_modules', name, 'package.json'), 'utf8'));
-  if (!dependency.license) throw new Error(`${name} 缺少许可证元数据。`);
-  if (!notices.includes(`| ${name} | ${dependency.version} | ${dependency.license} |`)) throw new Error(`${name} 未与 THIRD_PARTY_NOTICES.md 对齐。`);
-}
+await checkRelease('.');
+await buildNotices('.');
 console.log('JavaScript syntax and release metadata checks passed');

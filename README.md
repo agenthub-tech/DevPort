@@ -145,8 +145,8 @@ npm run db:stop
 
 ## 参与开源
 
-[贡献指南](CONTRIBUTING.md) · [社区准则](CODE_OF_CONDUCT.md) · [更新记录](CHANGELOG.md)
+[贡献指南](CONTRIBUTING.md) · [社区准则](CODE_OF_CONDUCT.md) · [更新记录](CHANGELOG.md) · [版本发布流程](docs/release.md)
 
 源码采用 [Apache-2.0](LICENSE)，附 [NOTICE](NOTICE) 与[第三方声明](THIRD_PARTY_NOTICES.md)。编码工具及依赖遵守各自许可证，尤其 Claude SDK/CLI 的厂商条款。
 
-`npm run package:source` 在 `.data/releases/` 生成白名单源码归档与 SHA-256；不包含运行数据、凭证或依赖目录。`private: true` 防止误发 npm，不影响开源。公开仓库、私密漏洞报告渠道、远端 CI 和正式发行需维护者配置；本地打包不等于已经发布。
+`npm run package:source` 在 `.data/releases/` 生成白名单源码归档与 SHA-256，不包含运行数据、凭证或依赖目录。`private: true` 防止误发 npm。GitHub Actions 的手动演练只生成候选文件，版本标签通过验证后生成 Release 草稿，由维护者复核后公开。

@@ -2,6 +2,7 @@ import { mkdir, cp, readdir, readFile, writeFile, chmod, rm } from 'node:fs/prom
 import { dirname, join, delimiter } from 'node:path';
 import { execute } from '../src/process.mjs';
 import { sourceFiles } from './package-source.mjs';
+import { buildNotices } from './notices.mjs';
 
 // better-sqlite3 13 ships every platform in one package. Only the target
 // binary can be included in the architecture checks and signed app.
@@ -21,7 +22,9 @@ export async function stagePersonal(root, directory, { node, runtime, cross = fa
   const app = join(directory, 'app');
   await mkdir(app, { recursive: true });
   const sources = await sourceFiles(root);
-  const appRoots = ['src', 'migrations', 'runtime', 'Dockerfile', 'Dockerfile.agent', '.dockerignore', 'package.json', 'package-lock.json', 'LICENSE', 'NOTICE', 'THIRD_PARTY_NOTICES.md'];
+  const appRoots = ['src', 'migrations', 'runtime', 'Dockerfile', 'Dockerfile.agent', '.dockerignore', 'package.json', 'package-lock.json', 'LICENSE', 'NOTICE'];
+  const notices = await buildNotices(root);
+  for (const target of [directory, app]) await writeFile(join(target, 'THIRD_PARTY_NOTICES.md'), notices);
   for (const name of sources.filter(name => appRoots.includes(name.split('/')[0]))) {
     await mkdir(dirname(join(app, name)), { recursive: true });
     await cp(join(root, name), join(app, name));
@@ -38,7 +41,7 @@ export async function stagePersonal(root, directory, { node, runtime, cross = fa
   for (const name of ['personal.mjs', 'desktop.mjs', 'restore-personal.mjs', 'reset-password.mjs']) await cp(join(root, 'scripts', name), join(app, 'scripts', name));
   await mkdir(join(directory, 'bin'));
   await mkdir(join(directory, 'docs'));
-  for (const name of ['LICENSE', 'NOTICE', 'THIRD_PARTY_NOTICES.md', 'SECURITY.md', 'README.md', 'CONTRIBUTING.md', 'CODE_OF_CONDUCT.md', 'CHANGELOG.md']) await cp(join(root, name), join(directory, name));
+  for (const name of ['LICENSE', 'NOTICE', 'SECURITY.md', 'README.md', 'CONTRIBUTING.md', 'CODE_OF_CONDUCT.md', 'CHANGELOG.md']) await cp(join(root, name), join(directory, name));
   for (const name of sources.filter(name => name.startsWith('docs/'))) {
     await mkdir(dirname(join(directory, name)), { recursive: true });
     await cp(join(root, name), join(directory, name));
